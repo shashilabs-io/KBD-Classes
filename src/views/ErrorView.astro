@@ -1,0 +1,131 @@
+---
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import Layout from '../layouts/Layout.astro';
+import { resolveLocale } from '../i18n/translations';
+
+interface Props {
+  status: 404 | 500;
+}
+
+const { status } = Astro.props;
+const locale = resolveLocale(Astro.currentLocale);
+const isHindi = locale === 'hi';
+
+const homeUrl = getRelativeLocaleUrl(locale, '');
+const labUrl = getRelativeLocaleUrl(locale, 'lab');
+const programsUrl = getRelativeLocaleUrl(locale, 'programs');
+const contactUrl = getRelativeLocaleUrl(locale, 'contact');
+
+const copy = {
+  404: isHindi
+    ? {
+        metaTitle: '404 — पेज नहीं मिला | KBD Classes',
+        metaDesc: 'आप जिस पेज की तलाश कर रहे हैं वह उपलब्ध नहीं है। KBD Classes के होमपेज या मैथ लैब पर वापस जाएँ।',
+        badge: 'त्रुटि 404 · पेज नहीं मिला',
+        heading: 'लगता है यह समीकरण कहीं भटक गया!',
+        body: 'आप जिस लिंक को खोल रहे हैं वह बदला जा चुका है या मौजूद नहीं है। आप नीचे दिए गए विकल्पों से होमपेज, इंटरैक्टिव अबेकस लैब या कोर्स सिलेबस पर जा सकते हैं।',
+        primaryCta: 'होमपेज पर वापस जाएँ',
+        secondaryCta: 'इंटरैक्टिव मैथ लैब खोलें',
+        tertiaryCta: 'कोर्स और सिलेबस देखें',
+        altLangCta: 'View in English',
+        altLangHref: '/',
+      }
+    : {
+        metaTitle: '404 — Page Not Found | KBD Classes',
+        metaDesc: 'The page you are looking for could not be found. Return to KBD Classes home or explore our interactive Abacus and Vedic Maths lab.',
+        badge: 'Error 404 · Page Not Found',
+        heading: 'Looks Like This Equation Took a Wrong Turn!',
+        body: 'The page you requested may have been moved or does not exist. Jump back to the homepage, try our interactive Abacus & Vedic Maths Lab, or explore our programs.',
+        primaryCta: 'Back to Homepage',
+        secondaryCta: 'Open Interactive Math Lab',
+        tertiaryCta: 'Explore Programs',
+        altLangCta: 'हिंदी में देखें',
+        altLangHref: '/hi/',
+      },
+  500: isHindi
+    ? {
+        metaTitle: '500 — सर्वर त्रुटि | KBD Classes',
+        metaDesc: 'अस्थायी तकनीकी समस्या आई है। कृपया कुछ देर बाद पुनः प्रयास करें या KBD Classes के होमपेज पर जाएँ।',
+        badge: 'त्रुटि 500 · अस्थायी तकनीकी समस्या',
+        heading: 'कुछ क्षणों के लिए सर्वर व्यस्त हो गया है',
+        body: 'हमें खेद है—अनुरोध प्रोसेस करते समय एक अस्थायी समस्या आई। कृपया पेज रिफ्रेश करें या मुख्य पृष्ठ पर लौटें।',
+        primaryCta: 'होमपेज पर वापस जाएँ',
+        secondaryCta: 'संपर्क / डेमो बुक करें',
+        tertiaryCta: 'इंटरैक्टिव मैथ लैब',
+        altLangCta: 'View in English',
+        altLangHref: '/',
+      }
+    : {
+        metaTitle: '500 — Something Went Wrong | KBD Classes',
+        metaDesc: 'An unexpected server error occurred. Please try again or return to the KBD Classes homepage.',
+        badge: 'Error 500 · Temporary Server Issue',
+        heading: 'Something Went Wrong on Our End',
+        body: 'We hit an unexpected issue while loading this page. Please refresh and try again, or head back to the KBD Classes homepage.',
+        primaryCta: 'Back to Homepage',
+        secondaryCta: 'Contact & Demo Support',
+        tertiaryCta: 'Open Math Lab',
+        altLangCta: 'हिंदी में देखें',
+        altLangHref: '/hi/',
+      },
+}[status];
+---
+
+<Layout title={copy.metaTitle} description={copy.metaDesc} robots="noindex, nofollow">
+  <section class="relative overflow-hidden py-20 sm:py-28 bg-surface">
+    <div
+      class="pointer-events-none absolute -top-24 left-1/2 h-80 w-80 -translate-x-1/2 rounded-full bg-gold-300/20 blur-3xl"
+      aria-hidden="true"
+    ></div>
+
+    <div class="relative mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
+      <span class="inline-flex rounded-full border border-crimson-500/30 bg-crimson-100 px-3.5 py-1 text-xs font-bold tracking-wider text-crimson-600 uppercase">
+        {copy.badge}
+      </span>
+
+      <p class="font-num mt-6 text-6xl font-extrabold tracking-tight text-navy-900 sm:text-8xl">
+        {status}
+      </p>
+
+      <h1 class="mt-4 font-display text-3xl font-extrabold tracking-tight text-navy-950 sm:text-4xl">
+        {copy.heading}
+      </h1>
+
+      <p class="mx-auto mt-4 max-w-xl text-base leading-relaxed text-ink-muted">
+        {copy.body}
+      </p>
+
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+        <a
+          href={homeUrl}
+          class="focus-ring inline-flex touch-manipulation items-center gap-2 rounded-2xl bg-gold-500 px-6 py-3.5 text-sm font-extrabold text-navy-950 shadow-sm transition-colors hover:bg-gold-400"
+        >
+          <span>{copy.primaryCta}</span>
+          <span aria-hidden="true">→</span>
+        </a>
+
+        <a
+          href={status === 404 ? labUrl : contactUrl}
+          class="focus-ring inline-flex touch-manipulation items-center rounded-2xl border border-navy-900/20 bg-white px-5 py-3.5 text-sm font-bold text-navy-900 transition-colors hover:border-navy-900 hover:bg-navy-50"
+        >
+          {copy.secondaryCta}
+        </a>
+
+        <a
+          href={status === 404 ? programsUrl : labUrl}
+          class="focus-ring inline-flex touch-manipulation items-center rounded-2xl border border-border-warm bg-white px-5 py-3.5 text-sm font-semibold text-ink-muted transition-colors hover:text-navy-900"
+        >
+          {copy.tertiaryCta}
+        </a>
+      </div>
+
+      <div class="mt-8">
+        <a
+          href={copy.altLangHref}
+          class="focus-ring inline-flex rounded-lg px-3 py-1.5 text-xs font-bold text-navy-800 underline decoration-gold-500 underline-offset-4 hover:text-gold-600"
+        >
+          {copy.altLangCta}
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>

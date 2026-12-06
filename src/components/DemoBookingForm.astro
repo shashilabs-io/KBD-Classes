@@ -1,0 +1,254 @@
+---
+import { SITE_INFO } from '../data/kbdData';
+import { resolveLocale, TRANSLATIONS } from '../i18n/translations';
+
+const locale = resolveLocale(Astro.currentLocale);
+const t = TRANSLATIONS[locale];
+
+const demoClientPayload = {
+  errName: t.demo.errName,
+  errPhone: t.demo.errPhone,
+  summaryTemplate: t.demo.summaryTemplate,
+  waTemplate: t.demo.waTemplate,
+};
+---
+
+<section id="book-demo" class="py-16 sm:py-24 bg-navy-900 text-white">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="grid items-center gap-10 lg:grid-cols-12">
+      <div class="lg:col-span-5 space-y-6">
+        <span class="inline-flex rounded-full border border-gold-400/40 bg-navy-950 px-3.5 py-1 text-xs font-bold tracking-wider text-gold-300 uppercase">
+          {t.demo.eyebrow}
+        </span>
+        <h2 class="font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+          {t.demo.title}
+        </h2>
+        <p class="text-base leading-relaxed text-slate-200">
+          {t.demo.subtitle}
+        </p>
+
+        <ul class="space-y-3 text-sm text-slate-200">
+          {
+            t.demo.bullets.map((bullet) => (
+              <li class="flex items-start gap-3">
+                <span class="mt-1 h-2 w-2 shrink-0 rounded-full bg-gold-400" aria-hidden="true" />
+                <span>{bullet}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div class="lg:col-span-7">
+        <div class="rounded-3xl border border-navy-700 bg-white p-6 text-ink shadow-2xl sm:p-8">
+          <form id="kbd-demo-form" novalidate class="space-y-5">
+            <div class="grid gap-4 sm:grid-cols-2">
+              <div>
+                <label for="demo-student" class="block text-sm font-semibold text-navy-900">
+                  {t.demo.studentLabel}
+                </label>
+                <input
+                  id="demo-student"
+                  name="studentName"
+                  type="text"
+                  required
+                  autocomplete="name"
+                  placeholder={t.demo.studentPlaceholder}
+                  class="focus-ring mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-slate-400"
+                />
+              </div>
+
+              <div>
+                <label for="demo-phone" class="block text-sm font-semibold text-navy-900">
+                  {t.demo.phoneLabel}
+                </label>
+                <input
+                  id="demo-phone"
+                  name="parentPhone"
+                  type="tel"
+                  inputmode="tel"
+                  required
+                  autocomplete="tel"
+                  placeholder={t.demo.phonePlaceholder}
+                  class="focus-ring mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-slate-400"
+                />
+              </div>
+            </div>
+
+            <div class="grid gap-4 sm:grid-cols-3">
+              <div>
+                <label for="demo-class" class="block text-sm font-semibold text-navy-900">
+                  {t.demo.classLabel}
+                </label>
+                <select
+                  id="demo-class"
+                  name="studentClass"
+                  class="focus-ring mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-ink"
+                >
+                  {
+                    t.demo.classOptions.map((opt) => (
+                      <option value={opt.value} selected={opt.value === 'Class 5'}>
+                        {opt.label}
+                      </option>
+                    ))
+                  }
+                </select>
+              </div>
+
+              <div>
+                <label for="demo-program" class="block text-sm font-semibold text-navy-900">
+                  {t.demo.programLabel}
+                </label>
+                <select
+                  id="demo-program"
+                  name="program"
+                  class="focus-ring mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-ink"
+                >
+                  {
+                    t.demo.programOptions.map((opt) => (
+                      <option value={opt.value}>{opt.label}</option>
+                    ))
+                  }
+                </select>
+              </div>
+
+              <div>
+                <label for="demo-slot" class="block text-sm font-semibold text-navy-900">
+                  {t.demo.slotLabel}
+                </label>
+                <select
+                  id="demo-slot"
+                  name="preferredSlot"
+                  class="focus-ring mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-ink"
+                >
+                  {
+                    t.demo.slotOptions.map((opt) => (
+                      <option value={opt.value}>{opt.label}</option>
+                    ))
+                  }
+                </select>
+              </div>
+            </div>
+
+            <div aria-live="polite" id="demo-form-error" class="hidden rounded-xl bg-crimson-100 px-4 py-2.5 text-sm font-semibold text-crimson-600" />
+
+            <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <button
+                type="submit"
+                class="focus-ring inline-flex touch-manipulation cursor-pointer items-center justify-center gap-2 rounded-xl bg-gold-500 px-6 py-3.5 text-sm font-extrabold text-navy-950 shadow-sm transition-colors hover:bg-gold-400"
+              >
+                <span>{t.demo.submitBtn}</span>
+                <span aria-hidden="true">→</span>
+              </button>
+              <span class="text-xs text-ink-muted">
+                {t.demo.footnote}
+              </span>
+            </div>
+          </form>
+
+          <div id="demo-form-success" aria-live="polite" class="hidden space-y-4 py-4">
+            <div class="inline-flex rounded-full bg-emerald-100 px-3.5 py-1 text-xs font-bold text-emerald-800">
+              {t.demo.successBadge}
+            </div>
+            <h3 class="font-display text-2xl font-extrabold text-navy-900">
+              {t.demo.successTitle}
+            </h3>
+            <p id="demo-summary-text" class="text-sm leading-relaxed text-ink-muted"></p>
+            <div class="flex flex-wrap gap-3 pt-2">
+              <a
+                id="demo-whatsapp-link"
+                href={`https://wa.me/${SITE_INFO.whatsappNumber}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="focus-ring inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-emerald-500"
+              >
+                <span>{t.demo.successBtnWa}</span>
+              </a>
+              <button
+                id="demo-reset-btn"
+                type="button"
+                class="focus-ring rounded-xl border border-slate-300 px-4 py-3 text-sm font-semibold text-navy-900 transition-colors hover:bg-slate-100"
+              >
+                {t.demo.successBtnReset}
+              </button>
+            </div>
+          </div>
+
+          <script type="application/json" id="demo-i18n-data" set:html={JSON.stringify(demoClientPayload)} />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  interface DemoI18n {
+    errName: string;
+    errPhone: string;
+    summaryTemplate: string;
+    waTemplate: string;
+  }
+
+  document.addEventListener('astro:page-load', () => {
+    const form = document.getElementById('kbd-demo-form') as HTMLFormElement | null;
+    const errorEl = document.getElementById('demo-form-error');
+    const successEl = document.getElementById('demo-form-success');
+    const summaryEl = document.getElementById('demo-summary-text');
+    const waLink = document.getElementById('demo-whatsapp-link') as HTMLAnchorElement | null;
+    const resetBtn = document.getElementById('demo-reset-btn');
+    const i18nScript = document.getElementById('demo-i18n-data');
+
+    if (!form || !errorEl || !successEl || !i18nScript || form.dataset.bound) return;
+    form.dataset.bound = 'true';
+
+    const copy: DemoI18n = JSON.parse(i18nScript.textContent || '{}');
+
+    const fillTemplate = (tpl: string, vars: Record<string, string>) =>
+      tpl.replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? '');
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const data = new FormData(form);
+      const studentName = String(data.get('studentName') || '').trim();
+      const phone = String(data.get('parentPhone') || '').trim();
+      const studentClass = String(data.get('studentClass') || '');
+      const program = String(data.get('program') || '');
+      const slot = String(data.get('preferredSlot') || '');
+
+      const digitsOnly = phone.replace(/\D/g, '');
+      if (studentName.length < 2) {
+        errorEl.textContent = copy.errName;
+        errorEl.classList.remove('hidden');
+        document.getElementById('demo-student')?.focus();
+        return;
+      }
+      if (digitsOnly.length < 10) {
+        errorEl.textContent = copy.errPhone;
+        errorEl.classList.remove('hidden');
+        document.getElementById('demo-phone')?.focus();
+        return;
+      }
+
+      errorEl.classList.add('hidden');
+      const vars = { name: studentName, cls: studentClass, prog: program, slot, phone };
+
+      if (summaryEl) {
+        summaryEl.textContent = fillTemplate(copy.summaryTemplate, vars);
+      }
+      if (waLink) {
+        const base = waLink.href.split('?')[0];
+        waLink.href = `${base}?text=${encodeURIComponent(fillTemplate(copy.waTemplate, vars))}`;
+      }
+
+      form.classList.add('hidden');
+      successEl.classList.remove('hidden');
+    });
+
+    resetBtn?.addEventListener('click', () => {
+      form.reset();
+      errorEl.classList.add('hidden');
+      successEl.classList.add('hidden');
+      form.classList.remove('hidden');
+    });
+  });
+</script>

@@ -1,0 +1,12 @@
+---
+import ErrorView from '../views/ErrorView.astro';
+
+interface Props {
+  error?: unknown;
+}
+
+// Keep internal error details private on the public 500 page
+const { error: _error } = Astro.props;
+---
+
+<ErrorView status={500} />

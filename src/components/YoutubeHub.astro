@@ -1,0 +1,86 @@
+---
+import { SITE_INFO } from '../data/kbdData';
+import { resolveLocale, TRANSLATIONS } from '../i18n/translations';
+
+const locale = resolveLocale(Astro.currentLocale);
+const t = TRANSLATIONS[locale];
+---
+
+<section id="youtube" class="py-16 sm:py-24 bg-surface">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+      <div class="max-w-2xl">
+        <span class="inline-flex items-center gap-2 rounded-full bg-crimson-100 px-3.5 py-1 text-xs font-bold tracking-wider text-crimson-600 uppercase">
+          {t.youtube.eyebrow} · {SITE_INFO.youtubeHandle}
+        </span>
+        <h2 class="mt-4 font-display text-3xl font-extrabold tracking-tight text-navy-900 sm:text-4xl">
+          {t.youtube.title}
+        </h2>
+        <p class="mt-3 text-base text-ink-muted">
+          {t.youtube.subtitle}
+        </p>
+      </div>
+
+      <a
+        href={SITE_INFO.youtubeUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="focus-ring inline-flex shrink-0 touch-manipulation items-center gap-2.5 self-start rounded-xl bg-navy-900 px-5 py-3 text-sm font-bold text-white shadow-sm transition-colors hover:bg-navy-800 lg:self-auto"
+      >
+        <svg class="h-5 w-5 text-crimson-500" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z" />
+        </svg>
+        <span>{t.youtube.visitCta}</span>
+      </a>
+    </div>
+
+    <div class="mt-10 grid gap-6 md:grid-cols-3">
+      {
+        t.youtube.tracks.map((track) => (
+          <article class="flex flex-col justify-between rounded-3xl border border-border-warm bg-white p-6 shadow-(--shadow-card) transition-transform duration-200 hover:-translate-y-1">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="rounded-full bg-navy-50 px-3 py-1 text-xs font-bold text-navy-800">
+                  {track.tag}
+                </span>
+                <span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-crimson-100 text-crimson-600" aria-hidden="true">
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
+                </span>
+              </div>
+
+              <h3 class="mt-4 font-display text-xl font-bold text-navy-900">
+                {track.title}
+              </h3>
+              <p class="mt-2 text-sm leading-relaxed text-ink-muted">
+                {track.description}
+              </p>
+
+              <ul class="mt-4 space-y-2 border-t border-border-warm pt-4 text-xs font-medium text-navy-900">
+                {
+                  track.topics.map((topic) => (
+                    <li class="flex items-center gap-2">
+                      <span class="h-1.5 w-1.5 rounded-full bg-gold-500" aria-hidden="true" />
+                      <span>{topic}</span>
+                    </li>
+                  ))
+                }
+              </ul>
+            </div>
+
+            <a
+              href={SITE_INFO.youtubeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="focus-ring mt-6 inline-flex items-center gap-1.5 text-sm font-bold text-navy-900 transition-colors hover:text-gold-600"
+            >
+              <span>{track.ctaLabel}</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

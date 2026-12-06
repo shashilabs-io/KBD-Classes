@@ -1,0 +1,71 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import YoutubeHub from '../components/YoutubeHub.astro';
+import DemoBookingForm from '../components/DemoBookingForm.astro';
+import logoImg from '../assets/kbd-logo.jpg';
+import { resolveLocale, TRANSLATIONS } from '../i18n/translations';
+
+const locale = resolveLocale(Astro.currentLocale);
+const t = TRANSLATIONS[locale];
+---
+
+<Layout title={t.meta.aboutTitle} description={t.meta.aboutDesc}>
+  <section class="py-14 sm:py-20 bg-surface border-b border-border-warm">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid items-center gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-7">
+          <span class="inline-flex rounded-full bg-navy-100 px-3.5 py-1 text-xs font-bold tracking-wider text-navy-900 uppercase">
+            {t.pages.about.eyebrow}
+          </span>
+          <h1 class="mt-4 font-display text-4xl font-extrabold tracking-tight text-navy-900 sm:text-5xl">
+            {t.pages.about.titleLine1}
+            <span class="block text-gold-600">{t.pages.about.titleLine2}</span>
+          </h1>
+          <p class="mt-5 text-base leading-relaxed text-ink-muted sm:text-lg">
+            {t.pages.about.descriptionBefore && `${t.pages.about.descriptionBefore} `}
+            <strong translate="no" class="text-navy-900">KBD Classes</strong>
+            {t.pages.about.descriptionAfter}
+          </p>
+
+          <div class="mt-8 grid gap-4 sm:grid-cols-2">
+            <div class="rounded-2xl border border-border-warm bg-white p-5">
+              <h2 class="font-display text-lg font-bold text-navy-900">{t.pages.about.card1Title}</h2>
+              <p class="mt-1.5 text-sm text-ink-muted">
+                {t.pages.about.card1Desc}
+              </p>
+            </div>
+            <div class="rounded-2xl border border-border-warm bg-white p-5">
+              <h2 class="font-display text-lg font-bold text-navy-900">{t.pages.about.card2Title}</h2>
+              <p class="mt-1.5 text-sm text-ink-muted">
+                {t.pages.about.card2Desc}
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="rounded-3xl border-2 border-gold-400/70 bg-white p-6 text-center shadow-(--shadow-card)">
+            <Image
+              src={logoImg}
+              alt="KBD Classes official emblem"
+              width={480}
+              height={320}
+              loading="eager"
+              class="mx-auto h-56 w-auto rounded-2xl object-contain"
+            />
+            <p class="mt-4 font-display text-lg font-extrabold text-navy-900">
+              {t.pages.about.logoCaption}
+            </p>
+            <p class="mt-1 text-xs font-semibold tracking-wider text-gold-600 uppercase">
+              {t.common.pillarsShort}
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <YoutubeHub />
+  <DemoBookingForm />
+</Layout>

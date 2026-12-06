@@ -1,0 +1,105 @@
+---
+import { resolveLocale } from '../i18n/translations';
+import { SEO_GUIDE_CONTENT } from '../i18n/seoGuideData';
+
+const locale = resolveLocale(Astro.currentLocale);
+const guide = SEO_GUIDE_CONTENT[locale];
+---
+
+<section id="vedic-math-guide" class="py-16 sm:py-24 bg-white border-t border-border-warm">
+  <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+    <header class="max-w-3xl">
+      <span class="inline-flex rounded-full bg-navy-100 px-3.5 py-1 text-xs font-bold tracking-wider text-navy-900 uppercase">
+        {guide.eyebrow}
+      </span>
+      <h2 class="mt-4 font-display text-3xl font-extrabold tracking-tight text-navy-900 sm:text-4xl">
+        {guide.title}
+      </h2>
+    </header>
+
+    <article class="mt-8 space-y-10 text-base leading-relaxed text-ink-muted">
+      <!-- Intro -->
+      <div class="space-y-4">
+        {guide.introParagraphs.map((para) => <p>{para}</p>)}
+      </div>
+
+      <!-- Tool & Methodology Sections -->
+      {
+        guide.sections.map((section) => (
+          <div class="space-y-3">
+            <h3 class="font-display text-2xl font-bold text-navy-900">{section.heading}</h3>
+            {section.paragraphs.map((para) => (
+              <p>{para}</p>
+            ))}
+          </div>
+        ))
+      }
+
+      <!-- Tricks Vedic Maths Chart & Formulas -->
+      <div class="rounded-3xl border border-border-warm bg-surface p-6 sm:p-8">
+        <h3 class="font-display text-2xl font-bold text-navy-900">{guide.chartHeading}</h3>
+        <p class="mt-2 text-sm text-ink-muted">{guide.chartSubheading}</p>
+
+        <div class="mt-5 overflow-x-auto rounded-2xl border border-border-warm bg-white shadow-xs">
+          <table class="min-w-full divide-y divide-border-warm text-left text-sm">
+            <thead class="bg-navy-900 text-white">
+              <tr>
+                {
+                  guide.chartHeaders.map((header) => (
+                    <th scope="col" class="px-4 py-3 font-display font-bold">
+                      {header}
+                    </th>
+                  ))
+                }
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-border-warm">
+              {
+                guide.chartRows.map((row) => (
+                  <tr class="hover:bg-surface/70">
+                    <th scope="row" class="px-4 py-3.5 font-display font-bold text-navy-900">
+                      {row.sutra}
+                    </th>
+                    <td class="font-num px-4 py-3.5 font-semibold text-gold-600">{row.formula}</td>
+                    <td class="px-4 py-3.5 text-ink-muted">{row.useCase}</td>
+                    <td class="font-num px-4 py-3.5 font-semibold text-navy-900">{row.example}</td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Vedic Maths vs Abacus -->
+      <div class="space-y-4">
+        <h3 class="font-display text-2xl font-bold text-navy-900">{guide.comparisonHeading}</h3>
+        {guide.comparisonParagraphs.map((para) => <p>{para}</p>)}
+
+        <div class="grid gap-4 pt-2 sm:grid-cols-3">
+          {
+            guide.comparisonPoints.map((point) => (
+              <div class="rounded-2xl border border-border-warm bg-surface p-4">
+                <span class="block text-xs font-bold tracking-wide text-gold-600 uppercase">
+                  {point.label}
+                </span>
+                <p class="mt-2 text-xs leading-relaxed text-navy-900">
+                  <strong class="font-bold">Abacus:</strong> {point.abacus}
+                </p>
+                <p class="mt-1.5 text-xs leading-relaxed text-navy-900">
+                  <strong class="font-bold">Vedic Maths:</strong> {point.vedic}
+                </p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+
+      <!-- Vedic Maths Classes Near Me -->
+      <div class="space-y-3 rounded-3xl border border-navy-100 bg-navy-50/70 p-6 sm:p-8">
+        <h3 class="font-display text-2xl font-bold text-navy-900">{guide.nearMeHeading}</h3>
+        {guide.nearMeParagraphs.map((para) => <p class="text-navy-900/90">{para}</p>)}
+      </div>
+    </article>
+  </div>
+</section>

@@ -1,0 +1,153 @@
+---
+import { Image } from 'astro:assets';
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import logoImg from '../assets/kbd-logo.jpg';
+import { SITE_INFO } from '../data/kbdData';
+import { resolveLocale, TRANSLATIONS } from '../i18n/translations';
+
+const locale = resolveLocale(Astro.currentLocale);
+const t = TRANSLATIONS[locale];
+const currentYear = new Date().getFullYear();
+
+const homeUrl = getRelativeLocaleUrl(locale, '');
+const programsUrl = getRelativeLocaleUrl(locale, 'programs');
+const labUrl = getRelativeLocaleUrl(locale, 'lab');
+const aboutUrl = getRelativeLocaleUrl(locale, 'about');
+const contactUrl = getRelativeLocaleUrl(locale, 'contact');
+---
+
+<footer class="border-t border-navy-800 bg-navy-950 text-white">
+  <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+    <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
+      <!-- Brand Column -->
+      <div class="space-y-4 lg:col-span-1">
+        <div class="flex items-center gap-3">
+          <div class="rounded-xl bg-white p-1">
+            <Image
+              src={logoImg}
+              alt="KBD Classes emblem"
+              width={120}
+              height={80}
+              loading="lazy"
+              class="h-12 w-auto rounded-lg object-contain"
+            />
+          </div>
+          <div>
+            <p translate="no" class="font-display text-lg font-extrabold text-white">KBD Classes</p>
+            <p class="text-xs font-semibold text-gold-400">{t.common.tagline}</p>
+          </div>
+        </div>
+        <p class="text-sm leading-relaxed text-slate-300">
+          {t.footer.summary}
+        </p>
+        <div class="flex flex-wrap gap-2 pt-1">
+          <span class="rounded-full border border-navy-700 bg-navy-900 px-3 py-1 text-xs font-medium text-gold-300">
+            {t.common.thinkSmart}
+          </span>
+          <span class="rounded-full border border-navy-700 bg-navy-900 px-3 py-1 text-xs font-medium text-slate-200">
+            {t.common.growBright}
+          </span>
+        </div>
+      </div>
+
+      <!-- Programs -->
+      <div>
+        <h3 class="font-display text-sm font-bold tracking-wider text-gold-400 uppercase">
+          {t.footer.programsHeading}
+        </h3>
+        <ul class="mt-4 space-y-2.5 text-sm text-slate-300">
+          <li>
+            <a href={`${programsUrl}#brain-science`} class="focus-ring rounded transition-colors hover:text-white">
+              {t.footer.links.brainScience}
+            </a>
+          </li>
+          <li>
+            <a href={`${programsUrl}#abacus`} class="focus-ring rounded transition-colors hover:text-white">
+              {t.footer.links.abacus}
+            </a>
+          </li>
+          <li>
+            <a href={`${programsUrl}#vedic-maths`} class="focus-ring rounded transition-colors hover:text-white">
+              {t.footer.links.vedic}
+            </a>
+          </li>
+          <li>
+            <a href={labUrl} class="focus-ring rounded transition-colors hover:text-white">
+              {t.footer.links.lab}
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Explore -->
+      <div>
+        <h3 class="font-display text-sm font-bold tracking-wider text-gold-400 uppercase">
+          {t.footer.exploreHeading}
+        </h3>
+        <ul class="mt-4 space-y-2.5 text-sm text-slate-300">
+          <li>
+            <a href={`${homeUrl}#course-finder`} class="focus-ring rounded transition-colors hover:text-white">
+              {t.footer.links.finder}
+            </a>
+          </li>
+          <li>
+            <a href={`${homeUrl}#youtube`} class="focus-ring rounded transition-colors hover:text-white">
+              {t.footer.links.youtube}
+            </a>
+          </li>
+          <li>
+            <a href={aboutUrl} class="focus-ring rounded transition-colors hover:text-white">
+              {t.footer.links.about}
+            </a>
+          </li>
+          <li>
+            <a href={`${homeUrl}#faq`} class="focus-ring rounded transition-colors hover:text-white">
+              {t.footer.links.faq}
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Connect -->
+      <div>
+        <h3 class="font-display text-sm font-bold tracking-wider text-gold-400 uppercase">
+          {t.footer.connectHeading}
+        </h3>
+        <ul class="mt-4 space-y-3 text-sm text-slate-300">
+          <li>
+            <a
+              href={SITE_INFO.youtubeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="focus-ring inline-flex items-center gap-2 rounded-lg border border-navy-700 bg-navy-900 px-3.5 py-2 font-semibold text-white transition-colors hover:border-gold-400 hover:text-gold-300"
+            >
+              <svg class="h-4 w-4 text-crimson-500" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z" />
+              </svg>
+              <span>{t.footer.subscribeLabel} {SITE_INFO.youtubeHandle}</span>
+            </a>
+          </li>
+          <li>
+            <span class="block text-xs text-slate-400">{t.footer.websiteLabel}</span>
+            <span class="font-medium text-white">{SITE_INFO.domain}</span>
+          </li>
+          <li>
+            <a
+              href={contactUrl}
+              class="focus-ring inline-flex items-center gap-1.5 rounded font-semibold text-gold-400 transition-colors hover:text-gold-300"
+            >
+              {t.footer.links.demoCta}
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-12 flex flex-col items-center justify-between gap-4 border-t border-navy-800 pt-8 text-xs text-slate-400 sm:flex-row">
+      <p>
+        © <span class="font-num">{currentYear}</span> <span translate="no">KBD Classes</span> ({SITE_INFO.domain}). {t.footer.rights}
+      </p>
+      <p>{t.common.pillarsShort}</p>
+    </div>
+  </div>
+</footer>

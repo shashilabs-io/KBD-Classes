@@ -1,0 +1,43 @@
+---
+import Layout from '../layouts/Layout.astro';
+import DemoBookingForm from '../components/DemoBookingForm.astro';
+import FaqAccordion from '../components/FaqAccordion.astro';
+import { SITE_INFO } from '../data/kbdData';
+import { resolveLocale, TRANSLATIONS } from '../i18n/translations';
+
+const locale = resolveLocale(Astro.currentLocale);
+const t = TRANSLATIONS[locale];
+---
+
+<Layout title={t.meta.contactTitle} description={t.meta.contactDesc} includeFaqSchema={true}>
+  <section class="bg-surface py-12 border-b border-border-warm">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+        <div class="max-w-2xl">
+          <span class="inline-flex rounded-full bg-navy-100 px-3.5 py-1 text-xs font-bold tracking-wider text-navy-900 uppercase">
+            {t.pages.contact.eyebrow}
+          </span>
+          <h1 class="mt-3 font-display text-3xl font-extrabold tracking-tight text-navy-900 sm:text-5xl">
+            {t.pages.contact.title}
+          </h1>
+          <p class="mt-3 text-base text-ink-muted">
+            {t.pages.contact.subtitle}
+          </p>
+        </div>
+
+        <a
+          href={SITE_INFO.youtubeUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="focus-ring inline-flex shrink-0 items-center gap-2 self-start rounded-xl border border-border-warm bg-white px-4 py-3 text-sm font-bold text-navy-900 shadow-sm transition-colors hover:border-crimson-500"
+        >
+          <span>{t.common.youtubeLabel}: {SITE_INFO.youtubeHandle}</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <DemoBookingForm />
+  <FaqAccordion />
+</Layout>

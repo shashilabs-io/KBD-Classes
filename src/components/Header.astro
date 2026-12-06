@@ -1,0 +1,227 @@
+---
+import { Image } from 'astro:assets';
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import logoImg from '../assets/kbd-logo.jpg';
+import { SITE_INFO } from '../data/kbdData';
+import { resolveLocale, TRANSLATIONS } from '../i18n/translations';
+
+const locale = resolveLocale(Astro.currentLocale);
+const otherLocale = locale === 'hi' ? 'en' : 'hi';
+const t = TRANSLATIONS[locale];
+
+const currentPath = Astro.url.pathname;
+const cleanPath = currentPath.replace(/^\/hi(?=\/|$)/, '').replace(/^\/+|\/+$/g, '');
+
+const homeUrl = getRelativeLocaleUrl(locale, '');
+const programsAnchor = `${homeUrl}#programs`;
+const demoAnchor = `${homeUrl}#book-demo`;
+
+const enSwitchUrl = getRelativeLocaleUrl('en', cleanPath);
+const hiSwitchUrl = getRelativeLocaleUrl('hi', cleanPath);
+
+const navLinks = [
+  { href: programsAnchor, label: t.nav.programs, matchSlug: null },
+  { href: getRelativeLocaleUrl(locale, 'lab'), label: t.nav.lab, matchSlug: 'lab' },
+  { href: getRelativeLocaleUrl(locale, 'programs'), label: t.nav.curriculum, matchSlug: 'programs' },
+  { href: getRelativeLocaleUrl(locale, 'about'), label: t.nav.about, matchSlug: 'about' },
+  { href: getRelativeLocaleUrl(locale, 'contact'), label: t.nav.contact, matchSlug: 'contact' },
+];
+---
+
+<header class="sticky top-0 z-40 border-b border-border-warm/80 bg-surface/92 backdrop-blur-md">
+  <!-- Top brand strip -->
+  <div class="bg-navy-950 text-white text-xs py-1.5 px-4">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-4">
+      <p class="truncate font-medium text-gold-300">
+        {t.common.thinkSmart} <span class="mx-1.5 text-white/40" aria-hidden="true">•</span>
+        <span class="text-white/90">{t.common.pillarsShort}</span>
+      </p>
+      <a
+        href={SITE_INFO.youtubeUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="focus-ring inline-flex shrink-0 items-center gap-1.5 rounded px-1.5 py-0.5 font-semibold text-white/90 transition-colors hover:text-gold-300"
+      >
+        <svg class="h-3.5 w-3.5 text-crimson-500" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z" />
+        </svg>
+        <span>{t.common.youtubeLabel} {SITE_INFO.youtubeHandle}</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Primary Nav -->
+  <div class="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
+    <a
+      href={homeUrl}
+      class="focus-ring group flex items-center gap-3 rounded-xl py-1 pr-2 transition-opacity hover:opacity-95"
+    >
+      <div class="relative overflow-hidden rounded-xl border-2 border-gold-400/80 bg-white p-0.5 shadow-sm">
+        <Image
+          src={logoImg}
+          alt="KBD Classes official logo"
+          width={140}
+          height={94}
+          loading="eager"
+          fetchpriority="high"
+          class="h-11 w-auto rounded-lg object-contain"
+        />
+      </div>
+      <div class="min-w-0">
+        <span translate="no" class="block font-display text-lg font-extrabold tracking-tight text-navy-900 sm:text-xl">
+          KBD Classes
+        </span>
+        <span class="block truncate text-[11px] font-semibold tracking-wide text-gold-600">
+          {t.common.tagline}
+        </span>
+      </div>
+    </a>
+
+    <nav aria-label={t.common.navAriaLabel} class="hidden items-center gap-1 lg:flex">
+      {
+        navLinks.map((item) => {
+          const isActive = item.matchSlug !== null && cleanPath === item.matchSlug;
+          return (
+            <a
+              href={item.href}
+              aria-current={isActive ? 'page' : undefined}
+              class:list={[
+                'focus-ring rounded-lg px-3 py-2 text-sm font-semibold transition-colors',
+                isActive
+                  ? 'bg-navy-900 text-white'
+                  : 'text-navy-900/80 hover:bg-navy-50 hover:text-navy-900',
+              ]}
+            >
+              {item.label}
+            </a>
+          );
+        })
+      }
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <!-- Bilingual EN / हिंदी Switcher -->
+      <div
+        role="group"
+        aria-label={t.common.langSwitchLabel}
+        class="inline-flex items-center rounded-xl border border-border-warm bg-white p-0.5 shadow-xs"
+      >
+        <a
+          href={enSwitchUrl}
+          hreflang="en"
+          aria-current={locale === 'en' ? 'true' : undefined}
+          class:list={[
+            'focus-ring rounded-lg px-2.5 py-1.5 text-xs font-bold transition-colors',
+            locale === 'en'
+              ? 'bg-navy-900 text-white'
+              : 'text-navy-900/75 hover:text-navy-900',
+          ]}
+        >
+          EN
+        </a>
+        <a
+          href={hiSwitchUrl}
+          hreflang="hi"
+          aria-current={locale === 'hi' ? 'true' : undefined}
+          class:list={[
+            'focus-ring rounded-lg px-2.5 py-1.5 text-xs font-bold transition-colors',
+            locale === 'hi'
+              ? 'bg-navy-900 text-white'
+              : 'text-navy-900/75 hover:text-navy-900',
+          ]}
+        >
+          हिंदी
+        </a>
+      </div>
+
+      <a
+        href={demoAnchor}
+        class="focus-ring hidden touch-manipulation items-center gap-2 rounded-xl bg-gold-500 px-4 py-2.5 text-sm font-bold text-navy-950 shadow-sm transition-colors hover:bg-gold-400 sm:inline-flex"
+      >
+        <span>{t.common.bookDemoShort}</span>
+        <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <path
+            fill-rule="evenodd"
+            d="M3 10a.75.75 0 0 1 .75-.75h10.638L10.23 5.29a.75.75 0 1 1 1.04-1.08l5.5 5.25a.75.75 0 0 1 0 1.08l-5.5 5.25a.75.75 0 1 1-1.04-1.08l4.158-3.96H3.75A.75.75 0 0 1 3 10Z"
+            clip-rule="evenodd"
+          />
+        </svg>
+      </a>
+
+      <button
+        id="mobile-menu-toggle"
+        type="button"
+        aria-label={t.common.toggleMenuLabel}
+        aria-expanded="false"
+        aria-controls="mobile-nav-drawer"
+        class="focus-ring inline-flex touch-manipulation items-center justify-center rounded-xl border border-border-warm bg-white p-2.5 text-navy-900 transition-colors hover:bg-navy-50 lg:hidden"
+      >
+        <svg id="menu-icon-open" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+        <svg id="menu-icon-close" class="hidden h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Nav Drawer -->
+  <div
+    id="mobile-nav-drawer"
+    class="hidden border-t border-border-warm bg-white px-4 py-4 shadow-lg lg:hidden"
+  >
+    <nav aria-label={t.common.mobileNavAriaLabel} class="flex flex-col gap-1.5">
+      {
+        navLinks.map((item) => (
+          <a
+            href={item.href}
+            class="focus-ring rounded-xl px-3.5 py-2.5 text-base font-semibold text-navy-900 transition-colors hover:bg-navy-50"
+          >
+            {item.label}
+          </a>
+        ))
+      }
+      <a
+        href={getRelativeLocaleUrl(otherLocale, cleanPath)}
+        class="focus-ring rounded-xl border border-border-warm bg-surface px-3.5 py-2.5 text-sm font-bold text-navy-900 transition-colors hover:bg-navy-50"
+      >
+        {t.common.langSwitchLabel}: {t.common.otherLangLabel}
+      </a>
+      <a
+        href={demoAnchor}
+        class="focus-ring mt-2 inline-flex items-center justify-center rounded-xl bg-gold-500 px-4 py-3 text-center text-sm font-bold text-navy-950 transition-colors hover:bg-gold-400"
+      >
+        {t.common.bookDemoCta}
+      </a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  document.addEventListener('astro:page-load', () => {
+    const toggleBtn = document.getElementById('mobile-menu-toggle');
+    const drawer = document.getElementById('mobile-nav-drawer');
+    const openIcon = document.getElementById('menu-icon-open');
+    const closeIcon = document.getElementById('menu-icon-close');
+
+    if (!toggleBtn || !drawer || !openIcon || !closeIcon || toggleBtn.dataset.bound) return;
+    toggleBtn.dataset.bound = 'true';
+
+    const setMenuState = (expanded: boolean) => {
+      toggleBtn.setAttribute('aria-expanded', String(expanded));
+      drawer.classList.toggle('hidden', !expanded);
+      openIcon.classList.toggle('hidden', expanded);
+      closeIcon.classList.toggle('hidden', !expanded);
+    };
+
+    toggleBtn.addEventListener('click', () => {
+      const currentlyExpanded = toggleBtn.getAttribute('aria-expanded') === 'true';
+      setMenuState(!currentlyExpanded);
+    });
+
+    drawer.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => setMenuState(false));
+    });
+  });
+</script>

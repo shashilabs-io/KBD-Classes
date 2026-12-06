@@ -1,0 +1,46 @@
+---
+import { resolveLocale, TRANSLATIONS } from '../i18n/translations';
+
+const locale = resolveLocale(Astro.currentLocale);
+const t = TRANSLATIONS[locale];
+---
+
+<section id="faq" class="py-16 sm:py-24 bg-surface-alt border-t border-border-warm">
+  <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+    <div class="text-center">
+      <span class="inline-flex rounded-full bg-navy-900 px-3.5 py-1 text-xs font-bold tracking-wider text-gold-300 uppercase">
+        {t.faq.eyebrow}
+      </span>
+      <h2 class="mt-4 font-display text-3xl font-extrabold tracking-tight text-navy-900 sm:text-4xl">
+        {t.faq.title}
+      </h2>
+      <p class="mt-3 text-base text-ink-muted">
+        {t.faq.subtitle}
+      </p>
+    </div>
+
+    <div class="mt-10 space-y-3.5">
+      {
+        t.faq.items.map((item, idx) => (
+          <details
+            open={idx === 0}
+            class="group rounded-2xl border border-border-warm bg-white px-5 py-4 shadow-sm open:border-navy-700/40"
+          >
+            <summary class="focus-ring flex cursor-pointer list-none items-center justify-between gap-4 rounded-lg py-1 font-display text-base font-bold text-navy-900 marker:content-none sm:text-lg">
+              <span>{item.question}</span>
+              <span
+                class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-navy-50 text-navy-900 transition-transform duration-200 group-open:rotate-45 group-open:bg-gold-500 group-open:text-navy-950"
+                aria-hidden="true"
+              >
+                +
+              </span>
+            </summary>
+            <p class="mt-3 border-t border-border-warm pt-3 text-sm leading-relaxed text-ink-muted sm:text-base">
+              {item.answer}
+            </p>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>

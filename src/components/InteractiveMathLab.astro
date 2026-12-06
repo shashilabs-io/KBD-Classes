@@ -1,0 +1,604 @@
+---
+import { resolveLocale, TRANSLATIONS } from '../i18n/translations';
+
+const locale = resolveLocale(Astro.currentLocale);
+const t = TRANSLATIONS[locale];
+
+const rods = [
+  { label: t.lab.rodLabels[0], multiplier: 10000 },
+  { label: t.lab.rodLabels[1], multiplier: 1000 },
+  { label: t.lab.rodLabels[2], multiplier: 100 },
+  { label: t.lab.rodLabels[3], multiplier: 10 },
+  { label: t.lab.rodLabels[4], multiplier: 1 },
+];
+
+const labClientPayload = {
+  tricks: t.lab.tricks,
+  quizPairs: t.lab.quizPairs,
+  quizEmptyMsg: t.lab.quizEmptyMsg,
+  quizCorrectMsg: t.lab.quizCorrectMsg,
+  quizWrongPrefix: t.lab.quizWrongPrefix,
+};
+---
+
+<section id="interactive-lab" class="py-16 sm:py-24 bg-navy-950 text-white relative overflow-hidden">
+  <div
+    class="pointer-events-none absolute -top-24 right-0 h-80 w-80 rounded-full bg-gold-500/10 blur-3xl"
+    aria-hidden="true"
+  ></div>
+  <div
+    class="pointer-events-none absolute -bottom-24 left-0 h-80 w-80 rounded-full bg-navy-700/30 blur-3xl"
+    aria-hidden="true"
+  ></div>
+
+  <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="mx-auto max-w-3xl text-center">
+      <span class="inline-flex items-center gap-2 rounded-full border border-gold-400/30 bg-navy-900 px-3.5 py-1 text-xs font-bold tracking-wider text-gold-300 uppercase">
+        {t.lab.eyebrow}
+      </span>
+      <h2 class="mt-4 font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+        {t.lab.title}
+      </h2>
+      <p class="mt-3 text-base text-slate-300 sm:text-lg">
+        {t.lab.subtitle}
+      </p>
+    </div>
+
+    <!-- Lab Mode Switcher -->
+    <div class="mt-10 flex justify-center">
+      <div
+        role="tablist"
+        aria-label={t.lab.tablistLabel}
+        class="inline-flex rounded-2xl border border-navy-700 bg-navy-900 p-1.5 shadow-inner"
+      >
+        <button
+          id="tab-btn-abacus"
+          type="button"
+          role="tab"
+          aria-selected="true"
+          aria-controls="panel-abacus"
+          class="focus-ring touch-manipulation rounded-xl bg-gold-500 px-5 py-2.5 text-sm font-bold text-navy-950 transition-colors"
+        >
+          {t.lab.tabAbacus}
+        </button>
+        <button
+          id="tab-btn-vedic"
+          type="button"
+          role="tab"
+          aria-selected="false"
+          aria-controls="panel-vedic"
+          class="focus-ring touch-manipulation rounded-xl px-5 py-2.5 text-sm font-bold text-slate-200 transition-colors hover:text-white"
+        >
+          {t.lab.tabVedic}
+        </button>
+      </div>
+    </div>
+
+    <!-- Panel 1: Virtual Soroban Abacus -->
+    <div
+      id="panel-abacus"
+      role="tabpanel"
+      aria-labelledby="tab-btn-abacus"
+      data-abacus-root
+      class="mt-8 rounded-3xl border border-navy-700/80 bg-navy-900/90 p-5 shadow-2xl sm:p-8"
+    >
+      <div class="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+        <div>
+          <h3 class="font-display text-xl font-bold text-white sm:text-2xl">
+            {t.lab.abacusTitle}
+          </h3>
+          <p class="mt-1 text-sm text-slate-300">
+            {t.lab.abacusHintBefore} <strong class="text-gold-300">{t.lab.abacusHintTop}</strong>, <strong class="text-gold-300">{t.lab.abacusHintBottom}</strong>.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <div class="rounded-2xl border border-navy-700 bg-navy-950 px-5 py-3">
+            <span class="block text-[11px] font-semibold tracking-wider text-slate-400 uppercase">
+              {t.lab.currentValue}
+            </span>
+            <span
+              data-abacus-total
+              aria-live="polite"
+              class="font-num block text-3xl font-bold text-gold-400"
+            >
+              0
+            </span>
+          </div>
+
+          <div class="rounded-2xl border border-navy-700 bg-navy-950/70 px-4 py-3">
+            <span class="block text-[11px] font-semibold tracking-wider text-slate-400 uppercase">
+              {t.lab.miniChallenge}
+            </span>
+            <div class="mt-0.5 flex items-center gap-2">
+              <span class="text-sm font-semibold text-white">
+                {t.lab.showLabel} <strong data-abacus-target class="font-num text-gold-300">47</strong>
+              </span>
+              <span
+                data-abacus-match
+                aria-live="polite"
+                class="hidden rounded-full bg-emerald-500/20 px-2.5 py-0.5 text-xs font-bold text-emerald-300"
+              >
+                {t.lab.matched}
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Challenge Presets & Reset -->
+      <div class="mt-5 flex flex-wrap items-center gap-2">
+        <span class="text-xs font-semibold text-slate-400 mr-1">{t.lab.tryTargets}</span>
+        {
+          [47, 258, 1035, 4692].map((targetVal) => (
+            <button
+              type="button"
+              data-set-target={targetVal}
+              class="focus-ring touch-manipulation rounded-lg border border-navy-700 bg-navy-950 px-3 py-1.5 font-num text-xs font-bold text-slate-200 transition-colors hover:border-gold-400 hover:text-gold-300"
+            >
+              {targetVal.toLocaleString('en-IN')}
+            </button>
+          ))
+        }
+        <button
+          type="button"
+          data-random-target
+          class="focus-ring touch-manipulation rounded-lg border border-gold-400/40 bg-gold-500/10 px-3 py-1.5 text-xs font-bold text-gold-300 transition-colors hover:bg-gold-500/20"
+        >
+          {t.lab.randomBtn}
+        </button>
+        <button
+          type="button"
+          data-abacus-reset
+          class="focus-ring ml-auto touch-manipulation rounded-lg border border-slate-600 px-3.5 py-1.5 text-xs font-bold text-slate-200 transition-colors hover:border-white hover:text-white"
+        >
+          {t.lab.resetBtn}
+        </button>
+      </div>
+
+      <!-- Soroban Frame -->
+      <div class="mt-6 overflow-x-auto pb-2">
+        <div class="mx-auto min-w-[520px] max-w-3xl rounded-2xl border-4 border-amber-700/80 bg-gradient-to-b from-navy-950 to-navy-900 p-4 shadow-inner">
+          <div class="grid grid-cols-5 gap-3 pb-2 text-center">
+            {
+              rods.map((rod, colIndex) => (
+                <div>
+                  <span class="block text-[11px] font-semibold tracking-wide text-slate-400 uppercase">
+                    {rod.label}
+                  </span>
+                  <span
+                    data-rod-digit={colIndex}
+                    class="font-num mt-0.5 inline-block rounded-md bg-navy-800 px-2 py-0.5 text-sm font-bold text-gold-300"
+                  >
+                    0
+                  </span>
+                </div>
+              ))
+            }
+          </div>
+
+          <div class="relative grid grid-cols-5 gap-3 py-3">
+            {
+              rods.map((_, colIndex) => (
+                <div class="relative flex h-20 flex-col items-center justify-start">
+                  <div class="pointer-events-none absolute inset-y-0 w-1.5 rounded-full bg-amber-300/35" aria-hidden="true" />
+                  <button
+                    type="button"
+                    data-bead-type="heaven"
+                    data-col={colIndex}
+                    aria-pressed="false"
+                    aria-label={`${rods[colIndex].label} ${t.lab.heavenAria}`}
+                    class="focus-ring relative z-10 h-8 w-14 cursor-pointer touch-manipulation rounded-full border-2 border-gold-300 bg-gradient-to-b from-gold-400 to-gold-600 shadow-md transition-transform duration-200 hover:brightness-110"
+                  />
+                </div>
+              ))
+            }
+          </div>
+
+          <div class="relative z-20 my-1 h-3 rounded-full bg-gradient-to-r from-amber-600 via-gold-400 to-amber-600 shadow" aria-hidden="true">
+            <div class="grid h-full grid-cols-5 items-center text-center">
+              <span class="mx-auto h-1.5 w-1.5 rounded-full bg-navy-950" />
+              <span class="mx-auto h-1.5 w-1.5 rounded-full bg-navy-950" />
+              <span class="mx-auto h-1.5 w-1.5 rounded-full bg-navy-950" />
+              <span class="mx-auto h-1.5 w-1.5 rounded-full bg-navy-950" />
+              <span class="mx-auto h-1.5 w-1.5 rounded-full bg-navy-950" />
+            </div>
+          </div>
+
+          <div class="relative grid grid-cols-5 gap-3 py-3">
+            {
+              rods.map((_, colIndex) => (
+                <div class="relative flex h-44 flex-col items-center justify-end gap-1.5">
+                  <div class="pointer-events-none absolute inset-y-0 w-1.5 rounded-full bg-amber-300/35" aria-hidden="true" />
+                  {
+                    [1, 2, 3, 4].map((earthIndex) => (
+                      <button
+                        type="button"
+                        data-bead-type="earth"
+                        data-col={colIndex}
+                        data-index={earthIndex}
+                        aria-pressed="false"
+                        aria-label={`${rods[colIndex].label} ${t.lab.earthAria} ${earthIndex}`}
+                        class="focus-ring relative z-10 h-8 w-14 cursor-pointer touch-manipulation rounded-full border-2 border-sky-200/80 bg-gradient-to-b from-sky-400 to-navy-700 shadow-md transition-transform duration-200 hover:brightness-110"
+                      />
+                    ))
+                  }
+                </div>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel 2: Vedic Maths Speed Visualizer -->
+    <div
+      id="panel-vedic"
+      role="tabpanel"
+      aria-labelledby="tab-btn-vedic"
+      data-vedic-root
+      class="mt-8 hidden rounded-3xl border border-navy-700/80 bg-navy-900/90 p-5 shadow-2xl sm:p-8"
+    >
+      <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <h3 class="font-display text-xl font-bold text-white sm:text-2xl">
+            {t.lab.vedicTitle}
+          </h3>
+          <p class="mt-1 text-sm text-slate-300">
+            {t.lab.vedicSubtitle}
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-2" role="group" aria-label={t.lab.vedicGroupAria}>
+          {
+            t.lab.tricks.map((trick, idx) => (
+              <button
+                type="button"
+                data-vedic-select={trick.id}
+                aria-pressed={idx === 0 ? 'true' : 'false'}
+                class:list={[
+                  'focus-ring touch-manipulation rounded-xl px-4 py-2 font-num text-sm font-bold transition-colors',
+                  idx === 0
+                    ? 'bg-gold-500 text-navy-950'
+                    : 'border border-navy-700 bg-navy-950 text-slate-200 hover:border-gold-400',
+                ]}
+              >
+                {trick.label}
+              </button>
+            ))
+          }
+        </div>
+      </div>
+
+      <div class="mt-6 grid gap-6 lg:grid-cols-2">
+        <div class="rounded-2xl border border-navy-700 bg-navy-950/75 p-5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="rounded-full bg-slate-800 px-3 py-1 text-xs font-bold text-slate-300">
+              {t.lab.traditionalBadge}
+            </span>
+            <span data-vedic-problem class="font-num text-lg font-bold text-white">
+              {t.lab.tricks[0].problem}
+            </span>
+          </div>
+          <ol data-vedic-traditional class="mt-4 space-y-3 text-sm text-slate-300">
+            {
+              t.lab.tricks[0].traditionalSteps.map((step, i) => (
+                <li class="flex items-start gap-2.5">
+                  <span class="font-num mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-slate-800 text-xs font-bold text-slate-300">
+                    {i + 1}
+                  </span>
+                  <span>{step}</span>
+                </li>
+              ))
+            }
+          </ol>
+        </div>
+
+        <div class="rounded-2xl border border-gold-400/40 bg-gradient-to-br from-navy-800/80 to-navy-950 p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="rounded-full bg-gold-500/20 px-3 py-1 text-xs font-bold text-gold-300">
+              {t.lab.vedicBadge}
+            </span>
+            <span data-vedic-sutra class="text-xs font-semibold text-gold-200">
+              {t.lab.tricks[0].sutra}
+            </span>
+          </div>
+
+          <div data-vedic-steps class="mt-4 space-y-3">
+            {
+              t.lab.tricks[0].vedicSteps.map((step) => (
+                <div class="flex items-center justify-between gap-3 rounded-xl border border-navy-700 bg-navy-950/80 px-4 py-3">
+                  <div class="min-w-0">
+                    <p class="text-sm font-bold text-white">{step.title}</p>
+                    <p class="mt-0.5 text-xs text-slate-300">{step.detail}</p>
+                  </div>
+                  <span class="font-num shrink-0 rounded-lg bg-gold-500/15 px-3 py-1.5 text-sm font-bold text-gold-300">
+                    {step.highlight}
+                  </span>
+                </div>
+              ))
+            }
+          </div>
+
+          <p data-vedic-saved class="mt-4 text-xs font-semibold text-emerald-300">
+            ⚡ {t.lab.tricks[0].timeSaved}
+          </p>
+        </div>
+      </div>
+
+      <div class="mt-6 flex flex-col gap-3 rounded-2xl border border-navy-700 bg-navy-950/90 p-4 sm:flex-row sm:items-center sm:justify-between">
+        <div class="flex flex-wrap items-center gap-3">
+          <label for="vedic-quiz-input" class="text-sm font-semibold text-white">
+            {t.lab.quizPrompt} <span data-vedic-quiz-q class="font-num text-gold-300">99 × 96</span> =
+          </label>
+          <input
+            id="vedic-quiz-input"
+            name="vedicAnswer"
+            type="number"
+            inputmode="numeric"
+            autocomplete="off"
+            placeholder="9504…"
+            class="focus-ring font-num w-32 rounded-xl border border-navy-700 bg-navy-900 px-3 py-2 text-sm font-bold text-white placeholder:text-slate-500"
+          />
+          <button
+            type="button"
+            data-vedic-check
+            class="focus-ring touch-manipulation rounded-xl bg-gold-500 px-4 py-2 text-sm font-bold text-navy-950 transition-colors hover:bg-gold-400"
+          >
+            {t.lab.quizVerify}
+          </button>
+        </div>
+        <p data-vedic-feedback aria-live="polite" class="text-sm font-semibold text-slate-300">
+          {t.lab.quizInitialHint}
+        </p>
+      </div>
+    </div>
+
+    <script type="application/json" id="vedic-tricks-data" set:html={JSON.stringify(labClientPayload)} />
+  </div>
+</section>
+
+<script>
+  import type { VedicTrick } from '../data/kbdData';
+
+  interface LabPayload {
+    tricks: VedicTrick[];
+    quizPairs: { q: string; ans: number; hint: string }[];
+    quizEmptyMsg: string;
+    quizCorrectMsg: string;
+    quizWrongPrefix: string;
+  }
+
+  document.addEventListener('astro:page-load', () => {
+    const abacusBtn = document.getElementById('tab-btn-abacus');
+    const vedicBtn = document.getElementById('tab-btn-vedic');
+    const abacusPanel = document.getElementById('panel-abacus');
+    const vedicPanel = document.getElementById('panel-vedic');
+
+    if (abacusBtn && vedicBtn && abacusPanel && vedicPanel && !abacusBtn.dataset.bound) {
+      abacusBtn.dataset.bound = 'true';
+      const switchTab = (mode: 'abacus' | 'vedic') => {
+        const isAbacus = mode === 'abacus';
+        abacusBtn.setAttribute('aria-selected', String(isAbacus));
+        vedicBtn.setAttribute('aria-selected', String(!isAbacus));
+
+        abacusBtn.className = isAbacus
+          ? 'focus-ring touch-manipulation rounded-xl bg-gold-500 px-5 py-2.5 text-sm font-bold text-navy-950 transition-colors'
+          : 'focus-ring touch-manipulation rounded-xl px-5 py-2.5 text-sm font-bold text-slate-200 transition-colors hover:text-white';
+        vedicBtn.className = !isAbacus
+          ? 'focus-ring touch-manipulation rounded-xl bg-gold-500 px-5 py-2.5 text-sm font-bold text-navy-950 transition-colors'
+          : 'focus-ring touch-manipulation rounded-xl px-5 py-2.5 text-sm font-bold text-slate-200 transition-colors hover:text-white';
+
+        abacusPanel.classList.toggle('hidden', !isAbacus);
+        vedicPanel.classList.toggle('hidden', isAbacus);
+      };
+
+      abacusBtn.addEventListener('click', () => switchTab('abacus'));
+      vedicBtn.addEventListener('click', () => switchTab('vedic'));
+    }
+
+    const abacusRoot = document.querySelector<HTMLElement>('[data-abacus-root]');
+    if (abacusRoot && !abacusRoot.dataset.bound) {
+      abacusRoot.dataset.bound = 'true';
+
+      const multipliers = [10000, 1000, 100, 10, 1];
+      const state = multipliers.map(() => ({ heaven: false, earthCount: 0 }));
+      let targetNumber = 47;
+
+      const totalEl = abacusRoot.querySelector<HTMLElement>('[data-abacus-total]');
+      const targetEl = abacusRoot.querySelector<HTMLElement>('[data-abacus-target]');
+      const matchEl = abacusRoot.querySelector<HTMLElement>('[data-abacus-match]');
+
+      const renderAbacus = () => {
+        let total = 0;
+        state.forEach((colState, colIndex) => {
+          const digit = (colState.heaven ? 5 : 0) + colState.earthCount;
+          total += digit * multipliers[colIndex];
+
+          const digitEl = abacusRoot.querySelector<HTMLElement>(`[data-rod-digit="${colIndex}"]`);
+          if (digitEl) digitEl.textContent = String(digit);
+
+          const heavenBtn = abacusRoot.querySelector<HTMLButtonElement>(
+            `[data-bead-type="heaven"][data-col="${colIndex}"]`,
+          );
+          if (heavenBtn) {
+            heavenBtn.setAttribute('aria-pressed', String(colState.heaven));
+            heavenBtn.style.transform = colState.heaven ? 'translateY(34px)' : 'translateY(0px)';
+          }
+
+          for (let idx = 1; idx <= 4; idx += 1) {
+            const earthBtn = abacusRoot.querySelector<HTMLButtonElement>(
+              `[data-bead-type="earth"][data-col="${colIndex}"][data-index="${idx}"]`,
+            );
+            if (earthBtn) {
+              const active = idx <= colState.earthCount;
+              earthBtn.setAttribute('aria-pressed', String(active));
+              earthBtn.style.transform = active ? 'translateY(-24px)' : 'translateY(0px)';
+              earthBtn.classList.toggle('from-emerald-400', active);
+              earthBtn.classList.toggle('to-emerald-600', active);
+              earthBtn.classList.toggle('from-sky-400', !active);
+              earthBtn.classList.toggle('to-navy-700', !active);
+            }
+          }
+        });
+
+        if (totalEl) totalEl.textContent = total.toLocaleString('en-IN');
+        if (matchEl) {
+          matchEl.classList.toggle('hidden', total !== targetNumber);
+        }
+      };
+
+      abacusRoot.querySelectorAll<HTMLButtonElement>('[data-bead-type="heaven"]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const col = Number(btn.dataset.col);
+          state[col].heaven = !state[col].heaven;
+          renderAbacus();
+        });
+      });
+
+      abacusRoot.querySelectorAll<HTMLButtonElement>('[data-bead-type="earth"]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const col = Number(btn.dataset.col);
+          const idx = Number(btn.dataset.index);
+          state[col].earthCount = state[col].earthCount === idx ? idx - 1 : idx;
+          renderAbacus();
+        });
+      });
+
+      const updateTarget = (val: number) => {
+        targetNumber = val;
+        if (targetEl) targetEl.textContent = val.toLocaleString('en-IN');
+        renderAbacus();
+      };
+
+      abacusRoot.querySelectorAll<HTMLButtonElement>('[data-set-target]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          updateTarget(Number(btn.dataset.setTarget));
+        });
+      });
+
+      abacusRoot.querySelector('[data-random-target]')?.addEventListener('click', () => {
+        const rand = Math.floor(12 + Math.random() * 980);
+        updateTarget(rand);
+      });
+
+      abacusRoot.querySelector('[data-abacus-reset]')?.addEventListener('click', () => {
+        state.forEach((c) => {
+          c.heaven = false;
+          c.earthCount = 0;
+        });
+        renderAbacus();
+      });
+
+      renderAbacus();
+    }
+
+    const vedicRoot = document.querySelector<HTMLElement>('[data-vedic-root]');
+    const tricksScript = document.getElementById('vedic-tricks-data');
+    if (vedicRoot && tricksScript && !vedicRoot.dataset.bound) {
+      vedicRoot.dataset.bound = 'true';
+      const payload: LabPayload = JSON.parse(tricksScript.textContent || '{}');
+      const tricks = payload.tricks || [];
+
+      const problemEl = vedicRoot.querySelector<HTMLElement>('[data-vedic-problem]');
+      const sutraEl = vedicRoot.querySelector<HTMLElement>('[data-vedic-sutra]');
+      const traditionalEl = vedicRoot.querySelector<HTMLElement>('[data-vedic-traditional]');
+      const stepsEl = vedicRoot.querySelector<HTMLElement>('[data-vedic-steps]');
+      const savedEl = vedicRoot.querySelector<HTMLElement>('[data-vedic-saved]');
+      const selectBtns = vedicRoot.querySelectorAll<HTMLButtonElement>('[data-vedic-select]');
+
+      const renderTrick = (trick: VedicTrick) => {
+        if (problemEl) problemEl.textContent = trick.problem;
+        if (sutraEl) sutraEl.textContent = trick.sutra;
+        if (savedEl) savedEl.textContent = `⚡ ${trick.timeSaved}`;
+
+        if (traditionalEl) {
+          traditionalEl.replaceChildren(
+            ...trick.traditionalSteps.map((step, i) => {
+              const li = document.createElement('li');
+              li.className = 'flex items-start gap-2.5';
+              const badge = document.createElement('span');
+              badge.className =
+                'font-num mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-slate-800 text-xs font-bold text-slate-300';
+              badge.textContent = String(i + 1);
+              const text = document.createElement('span');
+              text.textContent = step;
+              li.append(badge, text);
+              return li;
+            }),
+          );
+        }
+
+        if (stepsEl) {
+          stepsEl.replaceChildren(
+            ...trick.vedicSteps.map((step) => {
+              const card = document.createElement('div');
+              card.className =
+                'flex items-center justify-between gap-3 rounded-xl border border-navy-700 bg-navy-950/80 px-4 py-3';
+              const left = document.createElement('div');
+              left.className = 'min-w-0';
+              const title = document.createElement('p');
+              title.className = 'text-sm font-bold text-white';
+              title.textContent = step.title;
+              const detail = document.createElement('p');
+              detail.className = 'mt-0.5 text-xs text-slate-300';
+              detail.textContent = step.detail;
+              left.append(title, detail);
+
+              const badge = document.createElement('span');
+              badge.className =
+                'font-num shrink-0 rounded-lg bg-gold-500/15 px-3 py-1.5 text-sm font-bold text-gold-300';
+              badge.textContent = step.highlight;
+
+              card.append(left, badge);
+              return card;
+            }),
+          );
+        }
+      };
+
+      selectBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const found = tricks.find((t) => t.id === btn.dataset.vedicSelect);
+          if (!found) return;
+          selectBtns.forEach((b) => {
+            const active = b === btn;
+            b.setAttribute('aria-pressed', String(active));
+            b.className = active
+              ? 'focus-ring touch-manipulation rounded-xl bg-gold-500 px-4 py-2 font-num text-sm font-bold text-navy-950 transition-colors'
+              : 'focus-ring touch-manipulation rounded-xl border border-navy-700 bg-navy-950 px-4 py-2 font-num text-sm font-bold text-slate-200 transition-colors hover:border-gold-400';
+          });
+          renderTrick(found);
+        });
+      });
+
+      const quizInput = document.getElementById('vedic-quiz-input') as HTMLInputElement | null;
+      const checkBtn = vedicRoot.querySelector<HTMLButtonElement>('[data-vedic-check]');
+      const feedbackEl = vedicRoot.querySelector<HTMLElement>('[data-vedic-feedback]');
+      const quizPromptEl = vedicRoot.querySelector<HTMLElement>('[data-vedic-quiz-q]');
+      const quizPairs = payload.quizPairs || [];
+      let quizIdx = 0;
+
+      checkBtn?.addEventListener('click', () => {
+        if (!quizInput || !feedbackEl || !quizPairs.length) return;
+        const val = Number(quizInput.value.trim());
+        const current = quizPairs[quizIdx];
+        if (!quizInput.value.trim()) {
+          feedbackEl.textContent = `${payload.quizEmptyMsg} ${current.q}`;
+          feedbackEl.className = 'text-sm font-semibold text-amber-300';
+          return;
+        }
+        if (val === current.ans) {
+          feedbackEl.textContent = `${current.q} = ${current.ans} — ${payload.quizCorrectMsg}`;
+          feedbackEl.className = 'text-sm font-semibold text-emerald-300';
+          quizIdx = (quizIdx + 1) % quizPairs.length;
+          if (quizPromptEl) quizPromptEl.textContent = quizPairs[quizIdx].q;
+          quizInput.value = '';
+        } else {
+          feedbackEl.textContent = `${payload.quizWrongPrefix} ${current.hint}`;
+          feedbackEl.className = 'text-sm font-semibold text-amber-300';
+        }
+      });
+    }
+  });
+</script>

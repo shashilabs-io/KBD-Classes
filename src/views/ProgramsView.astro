@@ -1,0 +1,71 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ProgramsGrid from '../components/ProgramsGrid.astro';
+import CourseFinder from '../components/CourseFinder.astro';
+import DemoBookingForm from '../components/DemoBookingForm.astro';
+import { resolveLocale, TRANSLATIONS } from '../i18n/translations';
+
+const locale = resolveLocale(Astro.currentLocale);
+const t = TRANSLATIONS[locale];
+---
+
+<Layout title={t.meta.programsTitle} description={t.meta.programsDesc}>
+  <section class="bg-navy-950 py-14 text-white sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl">
+        <span class="inline-flex rounded-full border border-gold-400/40 bg-navy-900 px-3.5 py-1 text-xs font-bold tracking-wider text-gold-300 uppercase">
+          {t.pages.programs.eyebrow}
+        </span>
+        <h1 class="mt-4 font-display text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
+          {t.pages.programs.title}
+        </h1>
+        <p class="mt-4 text-base leading-relaxed text-slate-300 sm:text-lg">
+          {t.pages.programs.subtitle}
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <ProgramsGrid />
+
+  <section class="py-14 bg-white border-t border-border-warm">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <h2 class="font-display text-2xl font-extrabold text-navy-900 sm:text-3xl">
+        {t.pages.programs.tableTitle}
+      </h2>
+      <p class="mt-2 text-sm text-ink-muted">
+        {t.pages.programs.tableSubtitle}
+      </p>
+
+      <div class="mt-6 overflow-x-auto rounded-2xl border border-border-warm shadow-sm">
+        <table class="min-w-full divide-y divide-border-warm text-left text-sm">
+          <thead class="bg-navy-900 text-white">
+            <tr>
+              {t.pages.programs.headers.map((header) => (
+                <th scope="col" class="px-5 py-3.5 font-display font-bold">{header}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-border-warm bg-white">
+            {
+              t.pages.programs.rows.map((row) => (
+                <tr class="hover:bg-surface">
+                  <th scope="row" class="px-5 py-4 font-display font-bold text-navy-900">
+                    {row.track}
+                  </th>
+                  <td class="font-num px-5 py-4 font-semibold text-gold-600">{row.classes}</td>
+                  <td class="px-5 py-4 text-ink-muted">{row.focus}</td>
+                  <td class="px-5 py-4 text-navy-900">{row.levels}</td>
+                  <td class="px-5 py-4 text-ink-muted">{row.weekly}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <CourseFinder />
+  <DemoBookingForm />
+</Layout>
