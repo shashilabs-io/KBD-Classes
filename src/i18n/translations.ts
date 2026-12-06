@@ -57,6 +57,8 @@ export interface SiteContent {
     connectHeading: string;
     subscribeLabel: string;
     websiteLabel: string;
+    phoneLabel: string;
+    emailLabel: string;
     rights: string;
     links: {
       brainScience: string;
@@ -237,6 +239,13 @@ export interface SiteContent {
       eyebrow: string;
       title: string;
       subtitle: string;
+      callTitle: string;
+      callNote: string;
+      emailTitle: string;
+      emailNote: string;
+      youtubeTitle: string;
+      youtubeNote: string;
+      whatsappCta: string;
     };
   };
 }
@@ -294,6 +303,8 @@ export const TRANSLATIONS: Record<Locale, SiteContent> = {
       connectHeading: 'Connect',
       subscribeLabel: 'Subscribe',
       websiteLabel: 'Website',
+      phoneLabel: 'Phone / WhatsApp',
+      emailLabel: 'Email',
       rights: 'All rights reserved.',
       links: {
         brainScience: 'Brain Science & Memory',
@@ -826,7 +837,14 @@ export const TRANSLATIONS: Record<Locale, SiteContent> = {
         eyebrow: 'Admissions & Counseling',
         title: 'Get in Touch With KBD Classes',
         subtitle:
-          'Book a free 45-minute live evaluation class or message us directly to match your child to the right batch.',
+          'Book a free 45-minute live evaluation class or reach us directly via call, WhatsApp, or email to match your child to the right batch.',
+        callTitle: 'Call or WhatsApp',
+        callNote: 'Speak directly with our admissions counselor',
+        emailTitle: 'Email Us',
+        emailNote: 'For batch schedules, school tie-ups & inquiries',
+        youtubeTitle: 'Official YouTube Channel',
+        youtubeNote: 'Watch free Abacus & Vedic Maths lessons',
+        whatsappCta: 'Message on WhatsApp →',
       },
     },
   },
@@ -883,6 +901,8 @@ export const TRANSLATIONS: Record<Locale, SiteContent> = {
       connectHeading: 'जुड़ें',
       subscribeLabel: 'सब्सक्राइब करें',
       websiteLabel: 'वेबसाइट',
+      phoneLabel: 'मोबाइल / व्हाट्सएप',
+      emailLabel: 'ईमेल',
       rights: 'सर्वाधिकार सुरक्षित।',
       links: {
         brainScience: 'ब्रेन साइंस और मेमोरी',
@@ -1415,7 +1435,14 @@ export const TRANSLATIONS: Record<Locale, SiteContent> = {
         eyebrow: 'प्रवेश और परामर्श',
         title: 'KBD Classes से संपर्क करें',
         subtitle:
-          '45 मिनट की फ्री लाइव मूल्यांकन क्लास बुक करें या सही बैच चुनने के लिए सीधे संदेश भेजें।',
+          '45 मिनट की फ्री लाइव मूल्यांकन क्लास बुक करें या सही बैच चुनने के लिए सीधे कॉल, व्हाट्सएप या ईमेल से संपर्क करें।',
+        callTitle: 'कॉल या व्हाट्सएप',
+        callNote: 'हमारे एडमिशन काउंसलर से सीधे बात करें',
+        emailTitle: 'ईमेल करें',
+        emailNote: 'बैच टाइमिंग, स्कूल संपर्क व अन्य प्रश्नों के लिए',
+        youtubeTitle: 'आधिकारिक यूट्यूब चैनल',
+        youtubeNote: 'मुफ़्त अबेकस और वैदिक गणित वीडियो देखें',
+        whatsappCta: 'व्हाट्सएप पर संदेश भेजें →',
       },
     },
   },

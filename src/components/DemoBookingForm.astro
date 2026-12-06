@@ -37,6 +37,23 @@ const demoClientPayload = {
             ))
           }
         </ul>
+
+        <div class="flex flex-wrap gap-3 pt-2 text-sm">
+          <a
+            href={SITE_INFO.phoneHref}
+            class="focus-ring font-num inline-flex items-center gap-2 rounded-xl border border-navy-700 bg-navy-950/70 px-4 py-2.5 font-semibold text-gold-300 transition-colors hover:border-gold-400"
+          >
+            <span aria-hidden="true">📞</span>
+            <span>{SITE_INFO.phoneDisplay}</span>
+          </a>
+          <a
+            href={`mailto:${SITE_INFO.email}`}
+            class="focus-ring inline-flex items-center gap-2 rounded-xl border border-navy-700 bg-navy-950/70 px-4 py-2.5 font-semibold text-slate-200 transition-colors hover:border-gold-400 hover:text-white"
+          >
+            <span aria-hidden="true">✉️</span>
+            <span>{SITE_INFO.email}</span>
+          </a>
+        </div>
       </div>
 
       <div class="lg:col-span-7">

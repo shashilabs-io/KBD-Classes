@@ -19,8 +19,10 @@ export const SITE_INFO = {
   youtubeUrl: 'https://www.youtube.com/@kbdclasses',
   youtubeHandle: '@kbdclasses',
   email: 'hello@kbdclasses.com',
-  phoneDisplay: '+91 98000 00000',
-  whatsappNumber: '919800000000',
+  phoneDisplay: '+91 94716 92804',
+  phoneRaw: '9471692804',
+  phoneHref: 'tel:+919471692804',
+  whatsappNumber: '919471692804',
 };
 
 export const PILLAR_PROGRAMS: PillarProgram[] = [

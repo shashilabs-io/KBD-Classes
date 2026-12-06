@@ -128,6 +128,24 @@ const contactUrl = getRelativeLocaleUrl(locale, 'contact');
             </a>
           </li>
           <li>
+            <span class="block text-xs text-slate-400">{t.footer.phoneLabel}</span>
+            <a
+              href={SITE_INFO.phoneHref}
+              class="focus-ring font-num rounded font-semibold text-white transition-colors hover:text-gold-300"
+            >
+              {SITE_INFO.phoneDisplay}
+            </a>
+          </li>
+          <li>
+            <span class="block text-xs text-slate-400">{t.footer.emailLabel}</span>
+            <a
+              href={`mailto:${SITE_INFO.email}`}
+              class="focus-ring rounded font-medium text-white transition-colors hover:text-gold-300"
+            >
+              {SITE_INFO.email}
+            </a>
+          </li>
+          <li>
             <span class="block text-xs text-slate-400">{t.footer.websiteLabel}</span>
             <span class="font-medium text-white">{SITE_INFO.domain}</span>
           </li>
